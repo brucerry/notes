@@ -1,0 +1,12 @@
+default_config:
+
+modbus: !include my-project-modbus.yaml
+
+lovelace:
+  dashboards:
+    my-project:
+      mode: yaml
+      filename: my-project-dashboard.yaml
+      title: My-Project
+      icon: mdi:power-socket-us
+      show_in_sidebar: true

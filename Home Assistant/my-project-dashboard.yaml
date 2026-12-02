@@ -1,0 +1,40 @@
+views:
+  - title: Outlets
+    path: outlets
+    cards:
+      - type: entities
+        title: Outlets 1–7
+        show_header_toggle: false
+        entities:
+          - entity: switch.my_project_outlet_01
+            name: Outlet 01
+          - entity: switch.my_project_outlet_02
+            name: Outlet 02
+          - entity: switch.my_project_outlet_03
+            name: Outlet 03
+          - entity: switch.my_project_outlet_04
+            name: Outlet 04
+          - entity: switch.my_project_outlet_05
+            name: Outlet 05
+          - entity: switch.my_project_outlet_06
+            name: Outlet 06
+          - entity: switch.my_project_outlet_07
+            name: Outlet 07
+      - type: entities
+        title: Outlets 8–14
+        show_header_toggle: false
+        entities:
+          - entity: switch.my_project_outlet_08
+            name: Outlet 08
+          - entity: switch.my_project_outlet_09
+            name: Outlet 09
+          - entity: switch.my_project_outlet_10
+            name: Outlet 10
+          - entity: switch.my_project_outlet_11
+            name: Outlet 11
+          - entity: switch.my_project_outlet_12
+            name: Outlet 12
+          - entity: switch.my_project_outlet_13
+            name: Outlet 13
+          - entity: switch.my_project_outlet_14
+            name: Outlet 14

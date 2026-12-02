@@ -1,0 +1,160 @@
+- name: my_project
+  type: tcp
+  host: !secret my_project_host
+  port: 502
+  switches:
+    # Outlet N uses Modbus address N-1. Use FC 06 for single writes.
+    - name: My-Project Outlet 01
+      unique_id: my_project_outlet_01
+      address: 0
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 02
+      unique_id: my_project_outlet_02
+      address: 1
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 03
+      unique_id: my_project_outlet_03
+      address: 2
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 04
+      unique_id: my_project_outlet_04
+      address: 3
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 05
+      unique_id: my_project_outlet_05
+      address: 4
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 06
+      unique_id: my_project_outlet_06
+      address: 5
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 07
+      unique_id: my_project_outlet_07
+      address: 6
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 08
+      unique_id: my_project_outlet_08
+      address: 7
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 09
+      unique_id: my_project_outlet_09
+      address: 8
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 10
+      unique_id: my_project_outlet_10
+      address: 9
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 11
+      unique_id: my_project_outlet_11
+      address: 10
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 12
+      unique_id: my_project_outlet_12
+      address: 11
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 13
+      unique_id: my_project_outlet_13
+      address: 12
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
+    - name: My-Project Outlet 14
+      unique_id: my_project_outlet_14
+      address: 13
+      slave: 1
+      write_type: holding
+      command_on: 1
+      command_off: 0
+      scan_interval: 10
+      verify:
+        input_type: holding
+        delay: 2
