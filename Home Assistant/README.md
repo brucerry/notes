@@ -49,7 +49,7 @@ The phone path is available while the Windows forward and the phone's firewall r
 
 The dashed path preserves the **OpenWrt `ubus`** option for future Wi-Fi client tracking. That feature uses Home Assistant's OpenWrt integration with a supported access point, an `ubus` RPC endpoint, and a dedicated account with the required ACL. [Home Assistant OpenWrt (ubus) setup](https://www.home-assistant.io/integrations/ubus)
 
-The example uses a 14-outlet DUT, Windows 11 with WSL2 NAT networking, and Home Assistant Container `2026.11.3`. Use the DUT's actual outlet count and the PC and phone IP addresses from the test bench. [Home Assistant Container setup](https://www.home-assistant.io/installation/linux/#install-home-assistant-container)
+The example uses a 14-outlet DUT, Windows 11 with WSL2 NAT networking, and Home Assistant Container `2026.12.0`. Use the DUT's actual outlet count and the PC and phone IP addresses from the test bench. [Home Assistant Container setup](https://www.home-assistant.io/installation/linux/#install-home-assistant-container) · [Release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/)
 
 ---
 
@@ -142,7 +142,7 @@ fi
 Pull the Home Assistant image and validate the copied configuration.
 
 ```bash
-image=ghcr.io/home-assistant/home-assistant:2026.11.3
+image=ghcr.io/home-assistant/home-assistant:2026.12.0
 docker pull "$image"
 
 docker run --rm --network none \
@@ -169,8 +169,10 @@ docker run -d --name my-project-home-assistant \
 
 ```bash
 docker logs --tail 50 my-project-home-assistant
-curl -fsS http://127.0.0.1:8123/api/onboarding
+curl -fsSL -o /dev/null -w 'HTTP %{http_code}\n' http://127.0.0.1:8123/
 ```
+
+Expect `HTTP 200` once the web interface is ready. The check follows the redirect to the setup page on a fresh instance.
 
 If you edit the YAML later, apply it with `docker restart my-project-home-assistant`. If the container is stopped, start it with `docker start my-project-home-assistant`.
 
@@ -188,7 +190,7 @@ Connect the phone to the same Wi-Fi as the Windows PC. Paste the entire block in
         throw 'Open PowerShell with Run as administrator and paste this block again.'
     }
 
-    curl.exe -fsS http://127.0.0.1:8123/api/onboarding
+    curl.exe -fsSL -o NUL -w 'HTTP %{http_code}\n' http://127.0.0.1:8123/
     if ($LASTEXITCODE -ne 0) {
         throw 'Complete the Home Assistant startup check in step 4 first.'
     }
@@ -230,13 +232,13 @@ Connect the phone to the same Wi-Fi as the Windows PC. Paste the entire block in
     }
 
     netsh interface portproxy show v4tov4
-    curl.exe -fsS --retry 2 --retry-connrefused "$haUrl/api/onboarding"
+    curl.exe -fsSL --retry 2 --retry-connrefused -o NUL -w 'HTTP %{http_code}\n' "$haUrl/"
     if ($LASTEXITCODE -ne 0) { throw 'The Windows Wi-Fi forward did not pass the HTTP check.' }
     [pscustomobject]@{ Adapter = $wifiIf; IPv4 = $wifiIp; FirewallProfile = $wifiProfile; AppUrl = $haUrl }
 }
 ```
 
-Look for a forwarding row from the detected Wi-Fi IPv4 on port `18123` to `127.0.0.1` on port `8123`. The Wi-Fi URL check should return onboarding JSON. Use the printed `AppUrl` after adding the phone-specific firewall rule in step 6 or 7.
+Look for a forwarding row from the detected Wi-Fi IPv4 on port `18123` to `127.0.0.1` on port `8123`. Both HTTP checks should show `HTTP 200`. Use the printed `AppUrl` after adding the phone-specific firewall rule in step 6 or 7.
 
 ## 6. Test outlet control from Android
 
