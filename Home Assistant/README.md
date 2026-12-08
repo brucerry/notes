@@ -49,7 +49,7 @@ The phone path is available while the Windows forward and the phone's firewall r
 
 The dashed path preserves the **OpenWrt `ubus`** option for future Wi-Fi client tracking. That feature uses Home Assistant's OpenWrt integration with a supported access point, an `ubus` RPC endpoint, and a dedicated account with the required ACL. [Home Assistant OpenWrt (ubus) setup](https://www.home-assistant.io/integrations/ubus)
 
-The example uses a 14-outlet DUT, Windows 11 with WSL2 NAT networking, and Home Assistant Container `2026.12.0`. Use the DUT's actual outlet count and the PC and phone IP addresses from the test bench. [Home Assistant Container setup](https://www.home-assistant.io/installation/linux/#install-home-assistant-container) · [Release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/)
+The example uses a 14-outlet DUT, Windows 11 with WSL2 NAT networking, and Home Assistant Container `2026.12.1`. Use the DUT's actual outlet count and the PC and phone IP addresses from the test bench. [Home Assistant Container setup](https://www.home-assistant.io/installation/linux/#install-home-assistant-container) · [Release notes](https://www.home-assistant.io/blog/2026/12/02/release-202612/)
 
 ---
 
@@ -142,7 +142,7 @@ fi
 Pull the Home Assistant image and validate the copied configuration.
 
 ```bash
-image=ghcr.io/home-assistant/home-assistant:2026.12.0
+image=ghcr.io/home-assistant/home-assistant:2026.12.1
 docker pull "$image"
 
 docker run --rm --network none \
