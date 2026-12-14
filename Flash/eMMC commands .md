@@ -135,6 +135,67 @@ cat /sys/kernel/debug/mmc0/mmc0:0001/ext_csd | awk '{ "printf %d 0x"substr($0,53
     Device Life Time Type B(Moderate): ~50% used
 ```
 ```
+for field in name cid csd manfid oemid prv date; do
+    path="/sys/block/mmcblk0/device/$field"
+    [ -r "$path" ] && { printf '%s=' "$field"; cat "$path"; }
+done
+    name=M04A11
+    cid=c201024d303441313102409922c0bc00
+    csd=d02701321f5903fff6dbffe78a400000
+    manfid=0x0000c2
+    oemid=0x0102
+    prv=0x2
+    date=11/2025
+
+for path in /proc/boot_info/0:CDT/primaryboot \
+            /sys/kernel/debug/mmc0/ios; do
+    [ -r "$path" ] && { printf '\n%s\n' "$path"; cat "$path"; }
+done
+
+    /proc/boot_info/0:CDT/primaryboot
+    0
+    
+    /sys/kernel/debug/mmc0/ios
+    clock:          192000000 Hz
+    actual clock:   192000000 Hz
+    vdd:            18 (3.0 ~ 3.1 V)
+    bus mode:       2 (push-pull)
+    chip select:    0 (don't care)
+    power mode:     2 (on)
+    bus width:      3 (8 bits)
+    timing spec:    9 (mmc HS200)
+    signal voltage: 0 (1.80 V)
+    driver type:    0 (driver type B)
+
+dmesg | grep -Ei 'mmc|sdhci|GPT'
+    [    0.000000] Kernel command line: console=ttyMSM0,115200n8 root=PARTUUID=98e9fde3-b229-0b6c-ab5a-9d51e12adcfc gpt rootwait swiotlb=1 coherent_pool=2M
+    [    1.806450] sdhci: Secure Digital Host Controller Interface driver
+    [    1.813467] sdhci: Copyright(c) Pierre Ossman
+    [    1.819479] sdhci-pltfm: SDHCI platform and OF driver helper
+    [    1.829632] sdhci_msm 7804000.sdhci: sdhci_msm_ice_get_dev: ICE device not probed yet
+    [    1.834570] sdhci_msm 7804000.sdhci: sdhci_msm_probe: required ICE device not probed yet err = -517
+    [    2.270444] of_get_named_gpiod_flags: can't parse 'cd-gpios' property of node '/soc/sdhci@7804000[0]'
+    [    2.270455] of_get_named_gpiod_flags: can't parse 'sd-ldo-gpios' property of node '/soc/sdhci@7804000[0]'
+    [    2.270481] sdhci_msm 7804000.sdhci: No vreg data found for vdd
+    [    2.276684] sdhci_msm 7804000.sdhci: No vreg data found for vdd-io
+    [    2.289899] sdhci_msm 7804000.sdhci: No vmmc regulator found
+    [    2.296040] sdhci_msm 7804000.sdhci: No vqmmc regulator found
+    [    2.345486] mmc0: SDHCI controller on 7804000.sdhci [7804000.sdhci] using ADMA 64-bit
+    [    2.508265] mmc0: MAN_BKOPS_EN bit is not set
+    [    2.513478] mmc0: new HS200 MMC card at address 0001
+    [    2.513810] mmcblk0: mmc0:0001 M04A11 3.64 GiB
+    [    2.513898] mmcblk0rpmb: mmc0:0001 M04A11 partition 3 4.00 MiB
+    [    2.515326] GPT:Primary header thinks Alt. header is not at the end of the disk.
+    [    2.515328] GPT:7405567 != 7634943
+    [    2.515329] GPT:Alternate GPT header not at the end of the disk.
+    [    2.515331] GPT:7405567 != 7634943
+    [    2.515332] GPT: Use GNU Parted to correct GPT errors.
+    [    2.515372] GPT: device [179:23] (rootfs) set to be root filesystem
+    [    2.515378]  mmcblk0: p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 p21 p22 p23 p24 p25
+    [    6.969943] EXT4-fs (mmcblk0p25): recovery complete
+    [    6.973679] EXT4-fs (mmcblk0p25): mounted filesystem with ordered data mode. Opts: (null)
+```
+```
 # Dump eMMC
 cd /tmp
 # rm -rf /overlay/*
